@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Тренажёр МДК.05.01 — Проектирование и дизайн ИС</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b4c7e;
+      --primary-soft: #e8eef5;
+      --accent: #2563eb;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(26, 54, 93, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 12px rgba(26, 54, 93, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 20px 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 0;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 10px 10px 0 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg);
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--primary);
+      margin: 16px 0 8px;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s, border-color 0.2s;
+      min-height: 44px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #d0dbe8;
+    }
+    .btn-secondary:hover {
+      background: #dce5f0;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Quiz Styles */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--primary-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    .quiz-topic-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary-light);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .explanation-box {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      display: none;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-box.correct {
+      border-left-color: var(--success);
+      background: var(--success-bg);
+      color: #14532d;
+    }
+
+    .explanation-box.wrong {
+      border-left-color: var(--danger);
+      background: var(--danger-bg);
+      color: #7f1d1d;
+    }
+
+    .quiz-result {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .grade-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0 auto 14px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .grade-circle.g5 { background: var(--success); }
+    .grade-circle.g4 { background: #0284c7; }
+    .grade-circle.g3 { background: var(--warning); }
+    .grade-circle.g2 { background: var(--danger); }
+
+    /* Tickets Styles */
+    .ticket-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .ticket-number-badge {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 8px 16px;
+      border-radius: 10px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .ticket-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .task-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .task-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .task-tag.practice {
+      background: #0f766e;
+    }
+
+    .answer-collapse {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .answer-collapse.open {
+      display: block;
+    }
+
+    .answer-collapse ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .answer-collapse li {
+      margin-bottom: 4px;
+    }
+
+    /* Mapping tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    .dup-badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin: 1px 2px 1px 0;
+    }
+
+    /* Flashcards Styles */
+    .flashcard-stage {
+      perspective: 1200px;
+      max-width: 600px;
+      margin: 10px auto 20px;
+    }
+
+    .flashcard {
+      width: 100%;
+      min-height: 250px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-front {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #ffffff;
+    }
+
+    .card-front .term-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .card-front .term-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card-front .hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+
+    .card-back {
+      background: #ffffff;
+      color: var(--text);
+      transform: rotateY(180deg);
+    }
+
+    .card-back .def-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .card-back p {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .counter-pill {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>МДК.05.01 — Проектирование и дизайн ИС</h1>
+        <span>2 курс, 3 семестр · Экзамен</span>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="quiz" role="tab">Тест (15 вопросов)</button>
+        <button class="tab-btn" data-tab="tickets" role="tab">Билеты (1–25)</button>
+        <button class="tab-btn" data-tab="cards" role="tab">Карточки</button>
+        <button class="tab-btn" data-tab="cheat" role="tab">Шпаргалка</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ВКЛАДКА 1: ТЕСТ -->
+    <section id="tab-quiz" class="tab-panel active">
+      <div class="card" id="quiz-container">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="quiz-step-label">Вопрос 1 из 15</span>
+            <span id="quiz-score-label">Правильных: 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="quiz-body">
+          <span class="quiz-topic-badge" id="quiz-topic"></span>
+          <div class="quiz-question" id="quiz-question"></div>
+          <div class="options-list" id="quiz-options"></div>
+          <div class="explanation-box" id="quiz-explanation"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button class="btn btn-primary" id="quiz-next-btn" style="display:none;">Следующий вопрос →</button>
+          </div>
+        </div>
+
+        <div id="quiz-result" class="quiz-result" style="display:none;">
+          <div class="grade-circle" id="result-grade">5</div>
+          <h2 id="result-title">Отличный результат!</h2>
+          <p class="subtitle" id="result-desc"></p>
+          <button class="btn btn-primary" id="quiz-restart-btn">Пройти заново</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: БИЛЕТЫ -->
+    <section id="tab-tickets" class="tab-panel">
+      <div class="card">
+        <h2>Генератор экзаменационного билета</h2>
+        <p class="subtitle">На экзамене в каждом билете 1 теоретическое и 1 практическое задание. Вытяни случайный билет и проверь себя по эталонному ответу на «5».</p>
+
+        <div class="ticket-controls">
+          <button class="btn btn-primary" id="draw-ticket-btn">Вытянуть случайный билет (1–25)</button>
+          <span class="ticket-number-badge" id="current-ticket-badge">Билет не выбран</span>
+        </div>
+
+        <div id="ticket-display" style="display:none;">
+          <div class="ticket-grid">
+            <div class="task-box">
+              <div>
+                <span class="task-tag" id="t-tag">Теория</span>
+                <p id="t-question" style="font-weight:600;"></p>
+              </div>
+              <div>
+                <button class="btn btn-secondary" onclick="toggleAnswer('t-answer', this)" style="width:100%;">Показать эталонный ответ на «5»</button>
+                <div class="answer-collapse" id="t-answer"></div>
+              </div>
+            </div>
+
+            <div class="task-box">
+              <div>
+                <span class="task-tag practice" id="p-tag">Практика</span>
+                <p id="p-question" style="font-weight:600;"></p>
+              </div>
+              <div>
+                <button class="btn btn-secondary" onclick="toggleAnswer('p-answer', this)" style="width:100%;">Показать эталонный ответ на «5»</button>
+                <div class="answer-collapse" id="p-answer"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Карта дубликатов: все уникальные темы</h2>
+        <p class="subtitle">В экзаменационном перечне много повторов. По факту нужно выучить всего 14 теоретических и 14 практических тем.</p>
+
+        <h3>Теория — 14 уникальных тем (№1–25)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">№</th>
+                <th>Тема</th>
+                <th style="width:160px;">Номера в билетах</th>
+              </tr>
+            </thead>
+            <tbody id="theory-map-body"></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;">Практика — 14 уникальных тем (№1–25)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:45px;">№</th>
+                <th>Тема</th>
+                <th style="width:160px;">Номера в билетах</th>
+              </tr>
+            </thead>
+            <tbody id="practice-map-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: КАРТОЧКИ -->
+    <section id="tab-cards" class="tab-panel">
+      <div class="card">
+        <h2>Флешкарты для быстрого запоминания</h2>
+        <p class="subtitle">Нажми на карточку или кнопку «Перевернуть», чтобы увидеть точное определение и суть понятия.</p>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcard" title="Нажмите, чтобы перевернуть">
+            <div class="card-face card-front">
+              <div class="term-label">Понятие / стандарт</div>
+              <div class="term-title" id="fc-term">UI</div>
+              <div class="hint">Нажми, чтобы перевернуть</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="def-title" id="fc-back-title">UI</div>
+              <p id="fc-def"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button class="btn btn-outline" id="fc-prev">← Предыдущая</button>
+          <span class="counter-pill" id="fc-counter">1 / 14</span>
+          <button class="btn btn-primary" id="fc-flip">Перевернуть</button>
+          <button class="btn btn-outline" id="fc-next">Следующая →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ШПАРГАЛКА -->
+    <section id="tab-cheat" class="tab-panel">
+      <div class="card">
+        <h2>1. Четыре группы критериев оценки ИС</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Группа критериев</th>
+                <th>Что оценивает</th>
+                <th>Примеры (по 2 на группу)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Функциональные</strong></td>
+                <td>Полноту и корректность бизнес-логики</td>
+                <td>Полнота реализуемых функций; точность и корректность вычислений/обработки данных</td>
+              </tr>
+              <tr>
+                <td><strong>Технические</strong></td>
+                <td>Производительность, надёжность и архитектуру</td>
+                <td>Время отклика системы; пропускная способность и отказоустойчивость</td>
+              </tr>
+              <tr>
+                <td><strong>Экономические</strong></td>
+                <td>Затраты и финансовую эффективность</td>
+                <td>Совокупная стоимость владения (TCO); срок окупаемости и рентабельность (ROI)</td>
+              </tr>
+              <tr>
+                <td><strong>Эксплуатационные</strong></td>
+                <td>Удобство работы и обслуживания</td>
+                <td>Юзабилити (удобство интерфейса); простота администрирования, обучения и обновления</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Три способа модернизации ИС</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Способ</th>
+                <th>Суть</th>
+                <th>Плюсы</th>
+                <th>Риски / минусы</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Эволюционный</strong></td>
+                <td>Постепенное поэтапное обновление существующей ИС</td>
+                <td>Низкие риски, система продолжает работать</td>
+                <td>Длительный процесс, накопление техдолга</td>
+              </tr>
+              <tr>
+                <td><strong>Революционный</strong></td>
+                <td>Полная замена старой ИС на принципиально новую</td>
+                <td>Современный стек, максимум соответствия новым целям</td>
+                <td>Высокая стоимость, риск остановки бизнеса при миграции</td>
+              </tr>
+              <tr>
+                <td><strong>Интеграционный</strong></td>
+                <td>Сохранение ядра ИС + подключение новых модулей через API/шину</td>
+                <td>Быстрое расширение без ломки стабильного ядра</td>
+                <td>Усложнение архитектуры, зависимость от интеграций</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>3. Три категории инструментов для разработки UI</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Категория</th>
+                <th>Основное назначение</th>
+                <th>Примеры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Графические редакторы</strong></td>
+                <td>Работа с растровой и векторной графикой, иконками, иллюстрациями</td>
+                <td>Adobe Photoshop, Adobe Illustrator</td>
+              </tr>
+              <tr>
+                <td><strong>Инструменты прототипирования</strong></td>
+                <td>Создание вайрфреймов, UI-макетов и интерактивных прототипов</td>
+                <td>Figma, Adobe XD</td>
+              </tr>
+              <tr>
+                <td><strong>Среды разработки (IDE)</strong></td>
+                <td>Вёрстка интерфейсов и написание фронтенд-кода</td>
+                <td>Visual Studio Code, WebStorm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Интерактивный тренажёр для подготовки к экзамену по МДК.05.01 · Работает автономно в одном файле
+  </footer>
+
+  <script>
+    // ---------- НАВИГАЦИЯ ПО ВКЛАДКАМ ----------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // ---------- 1. ТЕСТ (15 ВОПРОСОВ) ----------
+    const quizData = [
+      {
+        topic: "Методы сбора требований",
+        q: "Какое главное преимущество метода анкетирования при сборе требований?",
+        options: [
+          "Возможность сразу задавать уточняющие вопросы по ходу беседы",
+          "Быстрый охват большой аудитории и удобство статистической обработки",
+          "Генерация максимального числа нестандартных идей в команде",
+          "Полное исключение субъективности и ошибок в вопросах"
+        ],
+        correct: 1,
+        explanation: "Анкетирование эффективно, когда нужно быстро опросить много пользователей и обработать результаты статистически. Недостаток — поверхностность (нельзя уточнить ответ)."
+      },
+      {
+        topic: "Каскадная модель (Waterfall)",
+        q: "Какова правильная последовательность этапов жизненного цикла ИС по классической каскадной модели?",
+        options: [
+          "Проектирование → Анализ → Разработка → Внедрение → Тестирование → Сопровождение",
+          "Анализ → Разработка → Проектирование → Тестирование → Сопровождение → Внедрение",
+          "Анализ → Проектирование → Разработка → Тестирование → Внедрение → Сопровождение",
+          "Разработка → Анализ → Тестирование → Проектирование → Внедрение → Сопровождение"
+        ],
+        correct: 2,
+        explanation: "В Waterfall этапы идут строго друг за другом: анализ требований, проектирование, разработка (кодирование), тестирование, внедрение, сопровождение."
+      },
+      {
+        topic: "Проектная документация",
+        q: "Какой принцип проектной документации означает, что каждое требование можно объективно проверить на этапе тестирования?",
+        options: [
+          "Полнота",
+          "Непротиворечивость",
+          "Проверяемость (верифицируемость)",
+          "Актуальность"
+        ],
+        correct: 2,
+        explanation: "Проверяемость (верифицируемость) гарантирует, что требование сформулировано конкретно и его выполнение можно однозначно подтвердить тестами."
+      },
+      {
+        topic: "Функциональное vs структурное проектирование",
+        q: "Что является примером результата СТРУКТУРНОГО проектирования ИС?",
+        options: [
+          "Диаграмма вариантов использования (Use Case Diagram)",
+          "Контекстная диаграмма IDEF0",
+          "Диаграмма компонентов (Component Diagram) или схема БД (ERD)",
+          "Список вопросов для интервью с заказчиком"
+        ],
+        correct: 2,
+        explanation: "Функциональное проектирование отвечает на вопрос «ЧТО делает система?» (Use Case, IDEF0), а структурное — «КАК она устроена?» (диаграмма компонентов, классов, ERD)."
+      },
+      {
+        topic: "SWOT-анализ и Cost-Benefit",
+        q: "В методе SWOT-анализа буква «O» (Opportunities) обозначает:",
+        options: [
+          "Внутренние сильные стороны системы",
+          "Внутренние недостатки и ограничения",
+          "Внешние возможности для развития ИС",
+          "Внешние угрозы и риски"
+        ],
+        correct: 2,
+        explanation: "SWOT: Strengths (сильные стороны), Weaknesses (слабые стороны) — внутренние; Opportunities (возможности), Threats (угрозы) — внешние факторы."
+      },
+      {
+        topic: "Критерии оценки ИС",
+        q: "К какой группе критериев оценки ИС относятся «время отклика системы» и «отказоустойчивость»?",
+        options: [
+          "Функциональные",
+          "Технические",
+          "Экономические",
+          "Эксплуатационные"
+        ],
+        correct: 1,
+        explanation: "Время отклика, пропускная способность и отказоустойчивость относятся к техническим критериям. К экономическим относятся TCO и ROI, к эксплуатационным — юзабилити и простота администрирования."
+      },
+      {
+        topic: "Диагностика зависания сервера",
+        q: "Сервер компании «зависает» в конце каждого рабочего дня. Какая пара методов анализа наиболее эффективна для диагностики?",
+        options: [
+          "SWOT-анализ и анкетирование сотрудников",
+          "Мониторинг ресурсов и анализ пиковых нагрузок / логов сервера",
+          "Мозговой штурм и создание вайрфрейма",
+          "Полная замена сервера (революционная модернизация)"
+        ],
+        correct: 1,
+        explanation: "Мониторинг ресурсов (CPU, RAM, диск, сеть) покажет, какой ресурс исчерпан, а анализ пиковых нагрузок и логов выявит запросы или фоновые задачи, вызывающие сбой."
+      },
+      {
+        topic: "Способы модернизации ИС",
+        q: "Крупный банк работает на устаревшем, но стабильном ПО. Нужно добавить онлайн-кредитование без остановки основных процессов. Какой способ выбрать?",
+        options: [
+          "Революционная модернизация (полная замена всей системы)",
+          "Интеграционная модернизация (подключение нового модуля через API/шину)",
+          "Отказ от модернизации",
+          "Удаление старого ядра до запуска нового"
+        ],
+        correct: 1,
+        explanation: "Интеграционная (или эволюционная) модернизация позволяет разработать новый модуль отдельно и безопасно подключить его к стабильному ядру через API."
+      },
+      {
+        topic: "UI vs UX",
+        q: "Чем пользовательский опыт (UX) отличается от пользовательского интерфейса (UI)?",
+        options: [
+          "UI — это логика и удобство пути пользователя, UX — только подбор цветов и шрифтов",
+          "UI — визуальная оболочка (кнопки, шрифты, цвета), UX — общие впечатления, удобство и эффективность достижения цели",
+          "Это полные синонимы",
+          "UX применяется только к базам данных, UI — к сайтам"
+        ],
+        correct: 1,
+        explanation: "UI (User Interface) — это внешний вид и элементы управления. UX (User Experience) — то, насколько быстро, просто и приятно пользователь решает свою задачу."
+      },
+      {
+        topic: "Принципы интерфейса",
+        q: "Принцип «последовательность (консистентность)» в UI означает, что:",
+        options: [
+          "Все кнопки на экране должны быть разного цвета",
+          "Одинаковые элементы выглядят и ведут себя одинаково на всех экранах системы",
+          "Пользователь обязан вводить все данные вручную без автозаполнения",
+          "Система не должна показывать сообщения об ошибках"
+        ],
+        correct: 1,
+        explanation: "Консистентность снижает нагрузку на память: например, кнопка «Сохранить» всегда имеет один стиль и находится в одном и том же месте."
+      },
+      {
+        topic: "Инструменты разработки UI",
+        q: "К какой категории UI-инструментов относятся Figma и Adobe XD?",
+        options: [
+          "Системы управления базами данных",
+          "Инструменты для прототипирования и UI/UX-дизайна",
+          "Среды разработки (IDE) для написания кода",
+          "Антивирусное ПО"
+        ],
+        correct: 1,
+        explanation: "Figma и Adobe XD предназначены для прототипирования и макетов. Photoshop/Illustrator — графические редакторы, VS Code/WebStorm — среды разработки (IDE)."
+      },
+      {
+        topic: "Стандарты документации",
+        q: "Какая методология разработки ориентирована на строгие формальные стандарты (ГОСТ 34, ГОСТ 19, IEEE 830)?",
+        options: [
+          "Только Agile / Scrum",
+          "Каскадная модель (Waterfall)",
+          "Только мозговой штурм",
+          "Никакая"
+        ],
+        correct: 1,
+        explanation: "Waterfall требует полного и строгого документирования по ГОСТ/IEEE до начала кодирования. Agile использует лёгкую итеративную документацию (User Stories, Wiki)."
+      },
+      {
+        topic: "Модули системы печати",
+        q: "В системе автоматической печати документов (выбор файла → проверка принтера и бумаги → печать или ошибка) какой модуль отвечает за опрос принтера?",
+        options: [
+          "Модуль взаимодействия с пользователем (UI)",
+          "Модуль проверки ресурсов",
+          "Модуль авторизации",
+          "Модуль бухгалтерского учёта"
+        ],
+        correct: 1,
+        explanation: "Три ключевых модуля: UI (взаимодействие с пользователем), модуль проверки ресурсов (доступность принтера и бумага) и модуль управления печатью."
+      },
+      {
+        topic: "IDEF0 (уровень А-0)",
+        q: "Откуда на контекстной диаграмме IDEF0 (A-0) подходят стрелки «Регламент обработки заказов» и «Прайс-лист»?",
+        options: [
+          "Слева (Входы)",
+          "Сверху (Управление)",
+          "Снизу (Механизмы)",
+          "Справа (Выходы)"
+        ],
+        correct: 1,
+        explanation: "В IDEF0: слева — Входы, сверху — Управление (правила, регламенты, законы), снизу — Механизмы (люди, ПО), справа — Выходы."
+      },
+      {
+        topic: "SMART и ERD",
+        q: "Какая связь верна в модели «сущность-связь» (ERD) для библиотеки со связкой «Читатель — Выдача — Книга»?",
+        options: [
+          "Читатель (1) — (M) Выдача и Книга (1) — (M) Выдача",
+          "Читатель (M) — (1) Выдача и Книга (M) — (1) Выдача",
+          "Сущность «Выдача» не нужна",
+          "У таблицы «Выдача» не должно быть внешних ключей"
+        ],
+        correct: 0,
+        explanation: "Один читатель может иметь много выдач (1:M), и одна книга может выдаваться много раз (1:M). Таблица «Выдача» связывает их через внешние ключи (FK)."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    const qStepLabel = document.getElementById('quiz-step-label');
+    const qScoreLabel = document.getElementById('quiz-score-label');
+    const qFill = document.getElementById('quiz-progress-fill');
+    const qTopic = document.getElementById('quiz-topic');
+    const qText = document.getElementById('quiz-question');
+    const qOptions = document.getElementById('quiz-options');
+    const qExp = document.getElementById('quiz-explanation');
+    const qNextBtn = document.getElementById('quiz-next-btn');
+    const qBody = document.getElementById('quiz-body');
+    const qResult = document.getElementById('quiz-result');
+
+    function renderQuestion() {
+      answered = false;
+      const item = quizData[currentQ];
+      qStepLabel.textContent = `Вопрос ${currentQ + 1} из ${quizData.length}`;
+      qScoreLabel.textContent = `Правильных: ${score}`;
+      qFill.style.width = `${(currentQ / quizData.length) * 100}%`;
+      qTopic.textContent = item.topic;
+      qText.textContent = item.q;
+      qOptions.innerHTML = '';
+      qExp.className = 'explanation-box';
+      qExp.textContent = '';
+      qNextBtn.style.display = 'none';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.addEventListener('click', () => handleAnswer(idx, btn));
+        qOptions.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIdx, selectedBtn) {
+      if (answered) return;
+      answered = true;
+      const item = quizData[currentQ];
+      const allBtns = qOptions.querySelectorAll('.option-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      if (selectedIdx === item.correct) {
+        score++;
+        selectedBtn.classList.add('correct');
+        qExp.className = 'explanation-box show correct';
+        qExp.innerHTML = `<strong>Верно!</strong> ${item.explanation}`;
+      } else {
+        selectedBtn.classList.add('wrong');
+        allBtns[item.correct].classList.add('correct');
+        qExp.className = 'explanation-box show wrong';
+        qExp.innerHTML = `<strong>Неверно.</strong> ${item.explanation}`;
+      }
+
+      qScoreLabel.textContent = `Правильных: ${score}`;
+      qNextBtn.style.display = 'inline-flex';
+      qNextBtn.textContent = (currentQ === quizData.length - 1) ? 'Показать результат' : 'Следующий вопрос →';
+    }
+
+    qNextBtn.addEventListener('click', () => {
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+        renderQuestion();
+      } else {
+        showQuizResult();
+      }
+    });
+
+    function showQuizResult() {
+      qFill.style.width = '100%';
+      qBody.style.display = 'none';
+      qResult.style.display = 'block';
+
+      const pct = Math.round((score / quizData.length) * 100);
+      let grade = 2, title = 'Нужно повторить теорию', desc = '';
+      if (score >= 13) {
+        grade = 5;
+        title = 'Отлично! Готов к экзамену на «5»';
+      } else if (score >= 10) {
+        grade = 4;
+        title = 'Хорошо! Почти идеально';
+      } else if (score >= 7) {
+        grade = 3;
+        title = 'Удовлетворительно';
+      }
+      desc = `Ты ответил правильно на ${score} из ${quizData.length} вопросов (${pct}%).`;
+
+      const gc = document.getElementById('result-grade');
+      gc.textContent = grade;
+      gc.className = `grade-circle g${grade}`;
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-desc').textContent = desc;
+    }
+
+    document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+      currentQ = 0;
+      score = 0;
+      qBody.style.display = 'block';
+      qResult.style.display = 'none';
+      renderQuestion();
+    });
+
+    renderQuestion();
+
+    // ---------- 2. БИЛЕТЫ (1–25) И КАРТА ДУБЛИКАТОВ ----------
+    const theoryUnique = [
+      {
+        id: 1,
+        tickets: [1, 16],
+        title: "Методы сбора требований (интервью, анкетирование, мозговой штурм)",
+        q: "Описать преимущества и недостатки не менее трех методов сбора требований (например, интервью, анкетирование, мозговой штурм).",
+        a: `<ul>
+          <li><strong>Интервью:</strong> гибкость и глубина информации, но долго, дорого и субъективно.</li>
+          <li><strong>Анкетирование:</strong> большой охват и удобная статистика, но поверхностность и риск невозврата анкет.</li>
+          <li><strong>Мозговой штурм:</strong> много нестандартных идей и вовлечение команды, но может доминировать 1–2 участника и нужен отбор идей.</li>
+        </ul>`
+      },
+      {
+        id: 2,
+        tickets: [2, 17],
+        title: "Этапы ЖЦ ИС по каскадной модели (Waterfall)",
+        q: "Перечислить и охарактеризовать основные этапы жизненного цикла информационной системы по классической каскадной модели.",
+        a: `<p>Строго последовательные этапы:</p><ul>
+          <li><strong>1. Анализ требований:</strong> сбор потребностей, составление ТЗ.</li>
+          <li><strong>2. Проектирование:</strong> архитектура, БД, интерфейсы (UI/UX).</li>
+          <li><strong>3. Разработка:</strong> кодирование и создание БД.</li>
+          <li><strong>4. Тестирование:</strong> проверка на соответствие ТЗ, поиск багов.</li>
+          <li><strong>5. Внедрение:</strong> установка, миграция данных, обучение.</li>
+          <li><strong>6. Сопровождение:</strong> поддержка, бэкапы, мелкие доработки.</li>
+        </ul>`
+      },
+      {
+        id: 3,
+        tickets: [3, 14],
+        title: "Принципы и этапы разработки проектной документации",
+        q: "Раскрыть основные принципы разработки проектной документации. Описать ключевые этапы данного процесса.",
+        a: `<p><strong>Принципы:</strong> полнота, непротиворечивость, проверяемость, актуальность, однозначность.</p>
+        <p><strong>Этапы:</strong> планирование → сбор исходных данных → написание черновиков → рецензирование и согласование → выпуск и сопровождение.</p>`
+      },
+      {
+        id: 4,
+        tickets: [4, 20],
+        title: "Функциональное vs структурное проектирование",
+        q: "Объяснить разницу между функциональным и структурным проектированием. Привести по одному примеру результата каждого вида.",
+        a: `<ul>
+          <li><strong>Функциональное («ЧТО делает система?»):</strong> бизнес-процессы и функции без деталей реализации. Пример: <em>Use Case Diagram</em>, <em>IDEF0</em>.</li>
+          <li><strong>Структурное («КАК устроена система?»):</strong> модули, подсистемы, БД и их связи. Пример: <em>диаграмма компонентов</em>, <em>ERD</em>.</li>
+        </ul>`
+      },
+      {
+        id: 5,
+        tickets: [5, 21],
+        title: "Методы анализа ИС: SWOT и анализ затрат/выгод",
+        q: "Описать суть двух методов анализа ИС на выбор: например, SWOT-анализ и анализ затрат/выгод.",
+        a: `<ul>
+          <li><strong>SWOT-анализ:</strong> S (сильные стороны) и W (слабые) — внутренние; O (возможности) и T (угрозы) — внешние факторы.</li>
+          <li><strong>Анализ затрат/выгод (Cost-Benefit):</strong> сравнение всех затрат (TCO) с ожидаемыми выгодами. Чистая выгода = Выгоды − Затраты; ROI = (Выгоды − Затраты) / Затраты × 100%.</li>
+        </ul>`
+      },
+      {
+        id: 6,
+        tickets: [6, 23],
+        title: "4 группы критериев оценки ИС",
+        q: "Перечислить группы критериев оценки ИС (функциональные, технические, экономические, эксплуатационные) и привести по 2 примера для каждой группы.",
+        a: `<ul>
+          <li><strong>Функциональные:</strong> полнота функций, точность вычислений.</li>
+          <li><strong>Технические:</strong> время отклика, отказоустойчивость / пропускная способность.</li>
+          <li><strong>Экономические:</strong> TCO (совокупная стоимость владения), ROI / срок окупаемости.</li>
+          <li><strong>Эксплуатационные:</strong> юзабилити, простота администрирования и обучения.</li>
+        </ul>`
+      },
+      {
+        id: 7,
+        tickets: [7, 22],
+        title: "Диагностика зависания сервера в конце дня",
+        q: "Сервер компании «зависает» в конце каждого рабочего дня. Выберите два подходящих метода анализа и обоснуйте выбор.",
+        a: `<ul>
+          <li><strong>Мониторинг ресурсов (CPU, RAM, диск, сеть):</strong> покажет, какой ресурс исчерпывается в момент зависания.</li>
+          <li><strong>Анализ пиковых нагрузок и логов:</strong> выявит конкретные запросы или фоновые задачи (бэкапы, отчёты), вызывающие перегрузку.</li>
+        </ul>`
+      },
+      {
+        id: 8,
+        tickets: [8, 25],
+        title: "Модернизация устаревшей банковской системы",
+        q: "Крупная банковская система работает на устаревшем, но стабильном ПО. Требуется добавить онлайн-кредитование, не нарушая основных процессов. Предложите способ модернизации и обоснуйте.",
+        a: `<p><strong>Интеграционная (или эволюционная) модернизация:</strong> новый модуль разрабатывается отдельно и подключается к стабильному ядру через защищённый API/шину данных. Это минимизирует риск сбоев и остановки основных процессов.</p>`
+      },
+      {
+        id: 9,
+        tickets: [9, 24],
+        title: "Три способа модернизации ИС",
+        q: "Охарактеризовать три основных способа модернизации ИС: эволюционный, революционный и интеграционный.",
+        a: `<ul>
+          <li><strong>Эволюционный:</strong> постепенное обновление. Плюс: низкие риски. Риск: долго, техдолг.</li>
+          <li><strong>Революционный:</strong> полная замена старой ИС. Плюс: новый стек. Риск: дорого, риск сбоя миграции.</li>
+          <li><strong>Интеграционный:</strong> подключение новых модулей к ядру через API. Плюс: быстро и безопасно для ядра. Риск: усложнение архитектуры.</li>
+        </ul>`
+      },
+      {
+        id: 10,
+        tickets: [10],
+        title: "Определения UI и UX, разница между ними",
+        q: "Дать определение пользовательского интерфейса (UI) и пользовательского опыта (UX). Объяснить разницу между этими понятиями.",
+        a: `<p><strong>UI (User Interface):</strong> визуальная и интерактивная оболочка (кнопки, иконки, шрифты, цвета).</p>
+        <p><strong>UX (User Experience):</strong> общие впечатления, удобство и эффективность пути пользователя к цели.</p>
+        <p><em>Пример (такси):</em> UX — заказ за 2 клика и понятная цена; UI — контрастная кнопка и читаемая карта.</p>`
+      },
+      {
+        id: 11,
+        tickets: [11],
+        title: "Принципы построения эффективного UI",
+        q: "Перечислить и охарактеризовать основные принципы построения эффективного пользовательского интерфейса.",
+        a: `<ul>
+          <li><strong>Последовательность:</strong> одинаковые элементы выглядят и работают одинаково.</li>
+          <li><strong>Обратная связь:</strong> спиннер загрузки, уведомление «Сохранено».</li>
+          <li><strong>Экономия усилий:</strong> автозаполнение, минимум лишних кликов.</li>
+          <li><strong>Доступность:</strong> контраст, читаемый шрифт, подписи к иконкам.</li>
+        </ul>`
+      },
+      {
+        id: 12,
+        tickets: [12, 13],
+        title: "Классификация инструментов для разработки UI",
+        q: "Классифицировать инструменты для разработки UI по их основному назначению. Привести по 1–2 примера для каждой категории.",
+        a: `<ul>
+          <li><strong>Графические редакторы:</strong> Adobe Photoshop, Adobe Illustrator.</li>
+          <li><strong>Инструменты прототипирования:</strong> Figma, Adobe XD.</li>
+          <li><strong>Среды разработки (IDE):</strong> Visual Studio Code, WebStorm.</li>
+        </ul>`
+      },
+      {
+        id: 13,
+        tickets: [15, 18],
+        title: "Стандарты документации (ГОСТ 34, 19, IEEE 830) и связь с Waterfall/Agile",
+        q: "Перечислить известные стандарты на проектно-техническую документацию. Описать, какой метод разработки на какой стандарт ориентирован.",
+        a: `<p><strong>Стандарты:</strong> ГОСТ 34 (автоматизированные системы), ГОСТ 19 (ЕСПД — программная документация), IEEE 830 (спецификация требований SRS).</p>
+        <p><strong>Связь:</strong> <em>Waterfall</em> ориентирован на строгие формальные стандарты (ГОСТ/IEEE), <em>Agile</em> — на лёгкую итеративную документацию (User Stories, Wiki).</p>`
+      },
+      {
+        id: 14,
+        tickets: [19],
+        title: "Функциональные модули системы автоматической печати",
+        q: "Система автоматической печати документов: пользователь выбирает документ, система проверяет принтер и бумагу, при готовности печатает, иначе выводит ошибку. Определить модули и описать взаимодействие.",
+        a: `<p><strong>Модули:</strong> 1) UI (взаимодействие с пользователем), 2) модуль проверки ресурсов, 3) модуль управления печатью.</p>
+        <p><strong>Взаимодействие:</strong> UI передаёт выбор в модуль проверки. Если принтер доступен и бумага есть, модуль печати выводит документ; иначе возвращается ошибка и отображается в UI.</p>`
+      }
+    ];
+
+    const practiceUnique = [
+      {
+        id: 1,
+        tickets: [1, 17],
+        title: "4–5 конкретных требований к модернизации устаревшей системы",
+        q: "На основе описания устаревшей системы (медленная, не поддерживает новые ОС, нет мобильного доступа) сформулировать 4–5 конкретных требований к её модернизации.",
+        a: `<ul>
+          <li>Время отклика не более 2 сек при 500 одновременных пользователях.</li>
+          <li>Поддержка Windows 10/11 (64-bit) и Linux (Ubuntu 22.04+).</li>
+          <li>Адаптивная веб-версия / мобильное приложение (Android/iOS).</li>
+          <li>Доступность (SLA) не менее 99,5%, шифрование HTTPS/TLS 1.3.</li>
+        </ul>`
+      },
+      {
+        id: 2,
+        tickets: [2, 25],
+        title: "Спецификация одного требования из ТЗ",
+        q: "Для одного из требований из ТЗ написать подробную спецификацию: приоритет, сценарий использования, критерии приёмки.",
+        a: `<p><strong>FR-01 Авторизация:</strong> Приоритет — Высокий.</p>
+        <p><strong>Сценарий:</strong> ввод логина/пароля → кнопка «Войти» → проверка в БД → главное меню или сообщение об ошибке.</p>
+        <p><strong>Критерии приёмки:</strong> вход ≤ 2 сек; блокировка на 15 мин после 5 неудач; пароль скрыт и шифруется.</p>`
+      },
+      {
+        id: 3,
+        tickets: [3],
+        title: "Нефункциональное требование по устойчивости сайта",
+        q: "Сформулировать одно конкретное измеримое нефункциональное требование для цели: «повысить устойчивость сайта к резкому росту посетителей».",
+        a: `<p>При пиковой нагрузке в <strong>5 000 одновременных пользователей</strong> время загрузки главной страницы не должно превышать <strong>2 секунд</strong>, а доля ошибок сервера (HTTP 5xx) — не более <strong>0,1%</strong>.</p>`
+      },
+      {
+        id: 4,
+        tickets: [4, 15],
+        title: "7–10 вопросов для интервью (email-рассылки)",
+        q: "Сценарий: «Заказчик хочет автоматизировать рассылку email-уведомлений клиентам». Составить 7–10 открытых вопросов для интервью.",
+        a: `<ul>
+          <li>Какая главная бизнес-цель автоматизации?</li>
+          <li>Какие типы писем отправляем (статусы, акции, чеки)?</li>
+          <li>Какие триггеры запускают отправку?</li>
+          <li>Кто аудитория и нужна ли сегментация?</li>
+          <li>Откуда брать адреса (CRM/БД)? Какой объём писем в пик?</li>
+          <li>Какие требования к шаблонам, отпискам и аналитике (открытия/клики)?</li>
+        </ul>`
+      },
+      {
+        id: 5,
+        tickets: [5],
+        title: "3–4 UX-улучшения формы регистрации",
+        q: "Для неудачной формы регистрации с избыточными полями предложить 3–4 улучшения с аргументацией по UX.",
+        a: `<ul>
+          <li>Оставить только обязательные поля (Email/телефон + пароль) — снижает нагрузку.</li>
+          <li>Доп. поля перенести в профиль — экономия усилий пользователя.</li>
+          <li>Добавить понятные подписи и подсказки формата — меньше ошибок.</li>
+          <li>Включить мгновенную валидацию — обратная связь сразу при вводе.</li>
+        </ul>`
+      },
+      {
+        id: 6,
+        tickets: [6, 16],
+        title: "Структуризация сырого текста (цели, требования, ограничения)",
+        q: "Дана сырая текстовая информация от заказчика. Структурировать её, выделив цели, требования и ограничения.",
+        a: `<ul>
+          <li><strong>Цели (зачем):</strong> снизить время обработки заявок на 30%, исключить потерю данных.</li>
+          <li><strong>Требования (что делает):</strong> приём заявок с сайта, экспорт в PDF/Excel, роли доступа.</li>
+          <li><strong>Ограничения (рамки):</strong> бюджет, сроки, работа на ОС Linux / серверах компании.</li>
+        </ul>`
+      },
+      {
+        id: 7,
+        tickets: [7, 19],
+        title: "Выявление противоречий и компромисс",
+        q: "Даны требования от заказчика («повысить эффективность продаж на 20%») и от пользователей («упростить ввод данных»). Выявить противоречия и предложить компромисс.",
+        a: `<p><strong>Противоречие:</strong> для аналитики и роста эффективности нужно больше данных, что усложняет ручной ввод.</p>
+        <p><strong>Компромисс:</strong> автозаполнение, выпадающие списки, минимум обязательных полей на первом шаге и поэтапное внедрение с учётом обратной связи.</p>`
+      },
+      {
+        id: 8,
+        tickets: [8, 22],
+        title: "Высокоуровневая архитектура интернет-магазина",
+        q: "Спроектировать высокоуровневую архитектуру интернет-магазина (каталог, корзина, заказ, ЛК, администрирование).",
+        a: `<ul>
+          <li><strong>Клиент (Frontend):</strong> веб и мобильный клиент.</li>
+          <li><strong>API Gateway / Nginx:</strong> балансировка, SSL, защита.</li>
+          <li><strong>Backend-сервисы:</strong> каталог, корзина, заказы/оплата, пользователи, админка.</li>
+          <li><strong>Данные:</strong> PostgreSQL (заказы, пользователи), Redis (кэш/корзина), S3 (фото).</li>
+        </ul>`
+      },
+      {
+        id: 9,
+        tickets: [9],
+        title: "Преобразование размытых пожеланий в SMART-требования",
+        q: "Преобразовать пожелания («чтобы было удобно», «чтобы всё работало быстро») в 3–4 измеримых требования по SMART.",
+        a: `<ul>
+          <li>Загрузка страниц каталога ≤ 1,5 сек при 1000 пользователях.</li>
+          <li>95% новых пользователей оформляют заказ ≤ 3 кликов.</li>
+          <li>Автобэкап БД каждые 24 ч, восстановление ≤ 30 мин.</li>
+          <li>Снижение обращений в поддержку по навигации на 40% за 1 месяц.</li>
+        </ul>`
+      },
+      {
+        id: 10,
+        tickets: [10, 21],
+        title: "Диаграмма Use Case для онлайн-библиотеки",
+        q: "Создать диаграмму вариантов использования для онлайн-библиотеки (Читатель: искать книги, продлевать аренду; Библиотекарь: добавлять книги, управлять учётными записями).",
+        a: `<ul>
+          <li><strong>Акторы:</strong> Читатель (слева), Библиотекарь (справа).</li>
+          <li><strong>Читатель</strong> — «Искать книги», «Продлевать срок аренды».</li>
+          <li><strong>Библиотекарь</strong> — «Добавлять новые книги», «Управлять учётными записями».</li>
+          <li>Связи: прямые линии ассоциации. Можно добавить <code>&lt;&lt;include&gt;&gt;</code> «Авторизоваться».</li>
+        </ul>`
+      },
+      {
+        id: 11,
+        tickets: [11, 20],
+        title: "Диаграмма последовательностей (вход в систему)",
+        q: "Создать диаграмму последовательностей для процесса: вход по логину и паролю, проверка, главное меню или сообщение об ошибке.",
+        a: `<p><strong>Участники:</strong> Пользователь → Система → БД.</p>
+        <p><strong>Шаги:</strong> 1) Пользователь → Система: ввод логина/пароля; 2) Система → БД: запрос проверки; 3) БД --→ Система: результат; 4) Блок <code>alt</code>: [успех] главное меню / [ошибка] сообщение об ошибке.</p>`
+      },
+      {
+        id: 12,
+        tickets: [12, 23],
+        title: "Контекстная диаграмма IDEF0 (A-0) «Обработка заказа»",
+        q: "Описать процесс «Обработка заказа клиента» в виде IDEF0 (A-0): не менее 2 входов, 2 управлений и 1 механизма.",
+        a: `<ul>
+          <li><strong>Входы (слева):</strong> заявка клиента; данные об оплате.</li>
+          <li><strong>Управление (сверху):</strong> регламент обработки; прайс-лист / политика скидок.</li>
+          <li><strong>Механизмы (снизу):</strong> менеджер; CRM-система.</li>
+          <li><strong>Выходы (справа):</strong> сформированный заказ; чек и подтверждение клиенту.</li>
+        </ul>`
+      },
+      {
+        id: 13,
+        tickets: [13, 24],
+        title: "Прототип (wireframe) приложения заказа такси",
+        q: "Разработать прототип (wireframe) главного экрана мобильного приложения для заказа такси.",
+        a: `<ul>
+          <li><strong>Верх (60%):</strong> карта с геолокацией и машинами, кнопка меню.</li>
+          <li><strong>Середина:</strong> поля «Откуда» и «Куда», карточки тарифов («Эконом», «Комфорт», «Бизнес») с ценой и временем подачи.</li>
+          <li><strong>Низ:</strong> способ оплаты и крупная контрастная кнопка «Заказать такси».</li>
+        </ul>`
+      },
+      {
+        id: 14,
+        tickets: [14],
+        title: "ERD-модель «библиотека» (3–4 сущности)",
+        q: "По описанию библиотеки (книги, читатели, выдача и возврат) построить модель «сущность-связь» (ERD).",
+        a: `<ul>
+          <li><strong>Книга:</strong> id_book (PK), название, автор, год, isbn.</li>
+          <li><strong>Читатель:</strong> id_reader (PK), фио, телефон, номер_билета.</li>
+          <li><strong>Выдача:</strong> id_loan (PK), id_book (FK), id_reader (FK), дата_выдачи, дата_возврата, статус.</li>
+          <li><strong>Связи:</strong> Читатель (1) — (M) Выдача; Книга (1) — (M) Выдача.</li>
+        </ul>`
+      },
+      {
+        id: 15,
+        tickets: [18],
+        title: "План сбора данных о текущем состоянии ИС",
+        q: "Составить план сбора данных о текущем состоянии ИС учёта продаж (не менее 3 методов и ключевые вопросы для каждого).",
+        a: `<ul>
+          <li><strong>Интервью:</strong> какие главные сбои и какие отчёты делаются вручную?</li>
+          <li><strong>Наблюдение (хронометраж):</strong> сколько времени занимает оформление продажи, где частые ошибки?</li>
+          <li><strong>Анализ документов и логов:</strong> какой объём продаж в день/месяц, какие форматы накладных используются?</li>
+        </ul>`
+      }
+    ];
+
+    function findByTicket(list, num) {
+      return list.find(item => item.tickets.includes(num));
+    }
+
+    function populateMap(tbodyId, list) {
+      const tbody = document.getElementById(tbodyId);
+      tbody.innerHTML = '';
+      list.forEach((item, idx) => {
+        const tr = document.createElement('tr');
+        const badges = item.tickets.map(t => `<span class="dup-badge">№${t}</span>`).join(' ');
+        tr.innerHTML = `<td>${idx + 1}</td><td>${item.title}</td><td>${badges}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    populateMap('theory-map-body', theoryUnique);
+    populateMap('practice-map-body', practiceUnique);
+
+    document.getElementById('draw-ticket-btn').addEventListener('click', () => {
+      const num = Math.floor(Math.random() * 25) + 1;
+      const t = findByTicket(theoryUnique, num);
+      const p = findByTicket(practiceUnique, num);
+
+      document.getElementById('current-ticket-badge').textContent = `Билет №${num}`;
+      document.getElementById('ticket-display').style.display = 'block';
+
+      document.getElementById('t-tag').textContent = `Теоретическое задание №${num}`;
+      document.getElementById('t-question').textContent = t.q;
+      const tAns = document.getElementById('t-answer');
+      tAns.innerHTML = t.a;
+      tAns.classList.remove('open');
+
+      document.getElementById('p-tag').textContent = `Практическое задание №${num}`;
+      document.getElementById('p-question').textContent = p.q;
+      const pAns = document.getElementById('p-answer');
+      pAns.innerHTML = p.a;
+      pAns.classList.remove('open');
+
+      document.querySelectorAll('.task-box .btn-secondary').forEach(b => {
+        b.textContent = 'Показать эталонный ответ на «5»';
+      });
+    });
+
+    function toggleAnswer(id, btn) {
+      const box = document.getElementById(id);
+      const isOpen = box.classList.toggle('open');
+      btn.textContent = isOpen ? 'Скрыть ответ' : 'Показать эталонный ответ на «5»';
+    }
+
+    // ---------- 3. КАРТОЧКИ (ФЛЕШКАРТЫ) ----------
+    const flashcards = [
+      { term: "UI", def: "User Interface (пользовательский интерфейс) — визуальная и интерактивная оболочка продукта: кнопки, иконки, шрифты, цвета, поля ввода и меню." },
+      { term: "UX", def: "User Experience (пользовательский опыт) — общие впечатления, удобство и эффективность, которые человек получает при достижении своей цели в системе." },
+      { term: "Waterfall", def: "Каскадная модель ЖЦ ИС: этапы идут строго последовательно (анализ → проектирование → разработка → тестирование → внедрение → сопровождение)." },
+      { term: "SWOT", def: "Метод стратегического анализа: Strengths (сильные стороны), Weaknesses (слабые), Opportunities (возможности), Threats (угрозы)." },
+      { term: "ROI", def: "Return on Investment (рентабельность инвестиций): ROI = (Выгоды − Затраты) / Затраты × 100%. Показывает, насколько выгодно вложение в ИС." },
+      { term: "TCO", def: "Total Cost of Ownership (совокупная стоимость владения): все затраты на разработку, оборудование, лицензии, обучение и поддержку ИС." },
+      { term: "ГОСТ 34", def: "Серия стандартов на автоматизированные системы (ТЗ, техпроект, рабочая документация). Применяется преимущественно в каскадной модели (Waterfall)." },
+      { term: "ГОСТ 19", def: "ЕСПД (Единая система программной документации) — определяет требования к программным документам (описание программы, руководство оператора)." },
+      { term: "IEEE 830", def: "Международный стандарт на спецификацию требований к программному обеспечению (SRS — Software Requirements Specification)." },
+      { term: "Use Case", def: "Диаграмма вариантов использования (UML): показывает акторов и функции, которые предоставляет система («ЧТО делает система»)." },
+      { term: "Sequence Diagram", def: "Диаграмма последовательностей (UML): отображает порядок обмена сообщениями между участниками процесса во времени (с блоками alt для ветвлений)." },
+      { term: "IDEF0 A-0", def: "Контекстная диаграмма: один блок процесса. Слева — Входы, сверху — Управление, снизу — Механизмы, справа — Выходы." },
+      { term: "ERD", def: "Entity-Relationship Diagram (модель «сущность-связь»): схема БД с сущностями, атрибутами (PK/FK) и связями между ними (1:1, 1:M, M:M)." },
+      { term: "SMART", def: "Критерии формулировки требований и целей: Specific (конкретные), Measurable (измеримые), Achievable (достижимые), Relevant (значимые), Time-bound (ограниченные во времени)." }
+    ];
+
+    let fcIndex = 0;
+    const fcEl = document.getElementById('flashcard');
+    const fcTerm = document.getElementById('fc-term');
+    const fcBackTitle = document.getElementById('fc-back-title');
+    const fcDef = document.getElementById('fc-def');
+    const fcCounter = document.getElementById('fc-counter');
+
+    function renderFlashcard() {
+      fcEl.classList.remove('flipped');
+      const item = flashcards[fcIndex];
+      fcTerm.textContent = item.term;
+      fcBackTitle.textContent = item.term;
+      fcDef.textContent = item.def;
+      fcCounter.textContent = `${fcIndex + 1} / ${flashcards.length}`;
+    }
+
+    fcEl.addEventListener('click', () => fcEl.classList.toggle('flipped'));
+    document.getElementById('fc-flip').addEventListener('click', () => fcEl.classList.toggle('flipped'));
+    document.getElementById('fc-prev').addEventListener('click', () => {
+      fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+      renderFlashcard();
+    });
+    document.getElementById('fc-next').addEventListener('click', () => {
+      fcIndex = (fcIndex + 1) % flashcards.length;
+      renderFlashcard();
+    });
+
+    renderFlashcard();
+  </script>
+</body>
+</html>
